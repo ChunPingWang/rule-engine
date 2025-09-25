@@ -1,23 +1,25 @@
 package com.example.rule.domain.model;
 
-import com.example.rule.domain.service.BenefitStartDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.example.rule.domain.service.rule.BenefitStartDateRule;
+
 import org.junit.jupiter.api.DisplayName;
 import java.time.LocalDate;
 import static org.assertj.core.api.Assertions.*;
 
 @DisplayName("給付起始日檢核測試")
-class BenefitStartDateTest {
+class BenefitStartDateRuleTest {
 
-    private BenefitStartDate benefitStartDate;
+    private BenefitStartDateRule benefitStartDate;
     private Criteria criteria;
     private static final String BENEFIT_START_DATE_KEY = "benefitStartDate";
     private static final String CURRENT_DATE_KEY = "currentDate";
 
     @BeforeEach
     void setUp() {
-        benefitStartDate = new BenefitStartDate();
+        benefitStartDate = new BenefitStartDateRule();
         criteria = new Criteria();
     }
 

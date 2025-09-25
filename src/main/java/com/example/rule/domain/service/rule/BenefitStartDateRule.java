@@ -1,13 +1,14 @@
-package com.example.rule.domain.service;
+package com.example.rule.domain.service.rule;
 
 import java.time.LocalDate;
 import com.example.rule.domain.model.Criteria;
+import com.example.rule.domain.service.CriteriaCommand;
 
 /**
  * 給付起始日條件檢核
  * 實作 CriteriaCommand 介面以評估給付起始日相關的業務規則
  */
-public class BenefitStartDate implements CriteriaCommand {
+public class BenefitStartDateRule implements CriteriaCommand {
     
     private static final String BENEFIT_START_DATE_KEY = "benefitStartDate";
     private static final String CURRENT_DATE_KEY = "currentDate";

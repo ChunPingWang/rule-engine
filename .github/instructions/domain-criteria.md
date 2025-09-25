@@ -5,13 +5,35 @@
 本文件追蹤專案中的業務規則實作進度與未來規劃。
 
 ## 概述
-在規則引擎領域模型中實作條件模式，用於評估特定業務規則。
+在規則引擎領域模型中實作條件模4. [x] 實作金融交易相關規則
+   - [x] `TradeAmountLimitRule` - 交易金額限制驗證
+   - [x] `TradeDateValidationRule` - 交易日期驗證  
+   - [x] `CustomerIDValidationRule` - 客戶證號格式驗證
+
+5. [ ] 更新單元測試
+   - [x] 建立 `FinancialCriteriaTest` 測試金融交易功能
+   - [ ] 更新原有 `CriteriaTest` 以測試新方法
+   - [ ] 建立各規則類別的單元測試：
+     - [ ] `TradeAmountLimitRuleTest`
+     - [ ] `TradeDateValidationRuleTest` 
+     - [ ] `CustomerIDValidationRuleTest`
+   - [x] 撰寫 BenefitStartDate 類別的單元測試
+   - 確保所有測試案例的覆蓋率評估特定業務規則。
 
 ## 需求說明
 
 ### 1. 建立 Criteria 類別
-- 在 `com.example.rule.domain.model` 套件中建立 `Criteria` 類別
-- 此類別將持有條件評估所需的資料
+- [x] 在 `com.example.rule.domain.model` 套件中建立 `Criteria` 類別
+- [x] 此類別將持有條件評估所需的資料
+- [x] 支援金融交易資料格式：
+  - 日期格式 (yyyyMMdd)
+  - 金額格式 (支援逗號分隔符)
+  - 字串、整數、BigDecimal 型別
+- [x] 新增便利方法：
+  - `setDateAttribute()` - 解析日期字串
+  - `setAmountAttribute()` - 解析金額字串
+  - `getStringAttribute()`, `getIntegerAttribute()`, `getBigDecimalAttribute()`
+  - `getAllAttributes()`, `clear()`, `size()`
 
 ### 2. 建立 CriteriaCommand 介面
 - 位置：`com.example.rule.domain.model`
@@ -78,6 +100,45 @@
 - 考慮使用建造者模式來建立 Criteria 物件
 
 ## 待開發的業務規則
+
+### 金融交易相關規則
+- [ ] 交易金額限制規則
+  - 定義單筆交易最低/最高金額
+  - 依據客戶等級設定不同限額
+  - 處理不同幣別的限額規則
+  
+- [ ] 手續費計算規則
+  - 依據優惠類別計算手續費
+  - 處理手續費編號對應的費率
+  - 支援不同通路的手續費政策
+  
+- [ ] 匯率驗證規則
+  - 驗證匯率類型（即期/遠期）
+  - 檢查匯率基準（買入/賣出）
+  - 驗證匯率合理性範圍
+  
+- [ ] 客戶資格驗證規則
+  - 驗證客戶證號格式
+  - 檢查客戶狀態和權限
+  - 處理特殊客戶類別的限制
+  
+- [ ] 交易日期驗證規則
+  - 驗證交易日期格式 (yyyyMMdd)
+  - 檢查營業日限制
+  - 處理假日和特殊日期規則
+
+### 範例資料對應欄位
+- 交易日期 (tradeDate): "20250922"
+- 客戶證號 (customerID): "A213456788"
+- 通路 (channel): "GMB"
+- 優惠類別 (discountType): "手續費"
+- 手續費編號 (feeCode): "CI001"
+- 交易幣別 (currency): "VND"
+- 匯率類型 (rateType): "即期"
+- 匯率基準 (rateBase): "賣出"
+- 交易金額 (tradeAmount): "1,000,000"
+
+### 原保險相關規則 (後續開發)
 - [ ] 保險年齡限制
   - 定義年齡上下限
   - 處理特殊年齡群體的規則
