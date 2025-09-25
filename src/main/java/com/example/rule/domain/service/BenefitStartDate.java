@@ -1,6 +1,7 @@
-package com.example.rule.domain.model;
+package com.example.rule.domain.service;
 
 import java.time.LocalDate;
+import com.example.rule.domain.model.Criteria;
 
 /**
  * 給付起始日條件檢核

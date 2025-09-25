@@ -1,5 +1,6 @@
 package com.example.rule.domain.model;
 
+import com.example.rule.domain.service.BenefitStartDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;

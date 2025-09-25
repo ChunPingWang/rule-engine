@@ -1,4 +1,6 @@
-package com.example.rule.domain.model;
+package com.example.rule.domain.service;
+
+import com.example.rule.domain.model.Criteria;
 
 /**
  * 條件命令介面

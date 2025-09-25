@@ -10,3 +10,5 @@ bin/
 *.ipr
 .DS_Store
 out/
+
+.fake
